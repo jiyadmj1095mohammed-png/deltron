@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DELTRON | Anime RPG Behavior System</title>
+  <meta name="description" content="Gamified, AI-backed behavioral modification ecosystem based on Atomic Habits, built on a 90-day progress engine.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+
+    <!-- EPIC 1: CINEMATIC SPLASH SCREEN -->
+    <div id="splash-screen" class="splash-overlay">
+      <div class="splash-content">
+        <!-- Central AURA Vector Icon -->
+        <svg class="splash-logo" viewBox="0 0 100 100">
+          <!-- Stylized Anime Crown / AURA Hexagonal Energy Node -->
+          <polygon points="50,15 75,30 75,60 50,85 25,60 25,30" />
+          <polyline points="25,30 50,45 75,30" />
+          <line x1="50" y1="45" x2="50" y2="85" />
+          <circle cx="50" cy="45" r="8" fill="var(--neon-blue)" opacity="0.3" class="logo-inner-glow" />
+        </svg>
+        <h1 class="splash-title">AURA-HABIT</h1>
+      </div>
+    </div>
+
+    <!-- EPIC 1: MINIMALIST AUTHENTICATION PORTAL -->
+    <div id="auth-portal" class="auth-container hidden">
+      <div class="auth-card" id="auth-card">
+        <div class="auth-badge">System Core v1.0.0</div>
+        <h2 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 8px;">Initiate Protocol</h2>
+        <p class="auth-subtitle">Sync your neural interface. Bind your data directly to the Firebase sync grid for cross-device restoration.</p>
+        
+        <!-- Google Sign-In Single-Tap Trigger -->
+        <button class="google-btn" id="google-login-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.555 0-6.437-2.882-6.437-6.437 0-3.555 2.882-6.437 6.437-6.437 1.574 0 2.997.574 4.101 1.518l3.056-3.056C19.297 2.129 15.973 1 12.24 1 5.922 1 1 5.922 1 12.24s4.922 11.24 11.24 11.24c6.262 0 11.24-4.978 11.24-11.24 0-.765-.082-1.503-.233-2.215H12.24z"/>
+          </svg>
+          Google Cloud Sync Login
+        </button>
+      </div>
+    </div>
+
+    <!-- EPIC 2: ONBOARDING ASSESSMENT WIZARD -->
+    <div id="onboarding-wizard" class="onboarding-container hidden">
+      <div class="onboarding-header">
+        <h2 style="font-family: var(--font-display); font-size: 1rem; color: var(--cyber-amethyst); text-transform: uppercase; letter-spacing: 0.1rem;">AI Character Genesis</h2>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="onboarding-progress"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: DEMOGRAPHICS -->
+      <div class="step-card" id="onboard-step-1">
+        <h3 class="step-title">Neural Parameters</h3>
+        <p class="step-desc">Establish baseline physiological parameters to map custom habits.</p>
+        
+        <div class="input-group">
+          <label class="input-label" for="user-name">Vessel Name</label>
+          <input type="text" id="user-name" class="text-input" placeholder="Enter custom identity name..." value="Aura Seeker">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Age Bracket</label>
+          <div class="options-grid" id="age-options">
+            <div class="select-card selected" data-value="18-24">18–24</div>
+            <div class="select-card" data-value="25-34">25–34</div>
+            <div class="select-card" data-value="35+">35+</div>
+            <div class="select-card" data-value="13-17">13–17</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Biological Gender</label>
+          <div class="options-grid" id="gender-options">
+            <div class="select-card selected" data-value="Male">Male</div>
+            <div class="select-card" data-value="Female">Female</div>
+            <div class="select-card" data-value="Non-Binary">Non-Binary</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Quality of Life Ranking</label>
+          <div class="options-grid" id="qol-options">
+            <div class="select-card selected" data-value="lowest">Lowest / Need Help</div>
+            <div class="select-card" data-value="struggling">Struggling</div>
+            <div class="select-card" data-value="stable">Stable Growth</div>
+            <div class="select-card" data-value="satisfied">Fully Satisfied</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: FOCUS QUADRANTS & FRICTION -->
+      <div class="step-card hidden" id="onboard-step-2">
+        <h3 class="step-title">Target Quadrants</h3>
+        <p class="step-desc">Identify behavior areas to modify. Select up to 3 focus zones and active friction areas.</p>
+        
+        <div class="input-group">
+          <label class="input-label">Focus Quadrants</label>
+          <div class="multi-grid" id="focus-options">
+            <div class="multi-card selected" data-value="Discipline"><div class="checkbox"></div>Discipline</div>
+            <div class="multi-card selected" data-value="Mental"><div class="checkbox"></div>Mental Well-being</div>
+            <div class="multi-card" data-value="Fitness"><div class="checkbox"></div>Health & Fitness</div>
+            <div class="multi-card" data-value="Career"><div class="checkbox"></div>Career / Focus</div>
+            <div class="multi-card" data-value="Social"><div class="checkbox"></div>Social Life</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Primary Friction Points</label>
+          <div class="multi-grid" id="friction-options">
+            <div class="multi-card selected" data-value="Procrastination"><div class="checkbox"></div>Procrastination</div>
+            <div class="multi-card selected" data-value="LowEnergy"><div class="checkbox"></div>Low Energy</div>
+            <div class="multi-card" data-value="SleepSchedule"><div class="checkbox"></div>Disorganized Sleep</div>
+            <div class="multi-card" data-value="Distraction"><div class="checkbox"></div>Device Distractions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: ADDICTIONS & ANTI-IDENTITY -->
+      <div class="step-card hidden" id="onboard-step-3">
+        <h3 class="step-title">The Shadow Self</h3>
+        <p class="step-desc">Identify bad habits or addictions to eradicate. Formulate your Anti-Identity blueprint.</p>
+        
+        <div class="input-group">
+          <label class="input-label">Active Addictions (Multi-select)</label>
+          <div class="multi-grid" id="addiction-options">
+            <div class="multi-card selected" data-value="Smoking"><div class="checkbox"></div>Smoking/Vaping</div>
+            <div class="multi-card" data-value="Alcohol"><div class="checkbox"></div>Alcohol</div>
+            <div class="multi-card selected" data-value="VideoGames"><div class="checkbox"></div>Video Games</div>
+            <div class="multi-card" data-value="JunkFood"><div class="checkbox"></div>Junk Food</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Challenge Threshold</label>
+          <div class="options-grid" id="challenge-options">
+            <div class="select-card" data-value="gentle">Gentle Steps</div>
+            <div class="select-card selected" data-value="steady">Steady Growth</div>
+            <div class="select-card" data-value="max">Maximum Challenge</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" style="color: var(--crimson-relapse);">Mandatory: Anti-Identity Mapping</label>
+          <div class="anti-identity-box">
+            <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Explicitly write out the exact persona you refuse to become. Negative projection is used as behavior fuels.</p>
+            <textarea id="anti-identity-input" class="anti-identity-textarea" placeholder="I refuse to become a lethargic, weak-willed slave to immediate gratification, smoking away my years while procrastinating on my lifelong ambitions..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: THE VOW -->
+      <div class="step-card hidden" id="onboard-step-4">
+        <h3 class="step-title" style="color: var(--cyber-amethyst);">Cement The Vow</h3>
+        <p class="step-desc">The 90-day behavioral cycle binds today. Review your contract and seal it with your digital signature.</p>
+        
+        <div class="contract-vow-box">
+          <h4 style="font-family: var(--font-display); color: #fff; margin-bottom: 6px;">COGNITIVE BEHAVIOR contract</h4>
+          I, <span id="vow-placeholder-name" style="color: var(--neon-blue); font-weight: 700;">AURA SEEKER</span>, hereby swear a solemn vow to wage absolute war against my Shadow Self, explicitly my addiction to <span id="vow-placeholder-addictions" style="color: var(--crimson-relapse); font-weight: 700;">Smoking</span>. For the next 90 days, I commit to rebuilding my Wisdom, Strength, Discipline, Confidence, and Focus. If I relapse, I will bear the heavy penalty of NEGATIVE AURA. I acknowledge that true behavioral transformation is built on compounding choices. This commitment binds my future self.
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Finger-Drawn Signature Commit</label>
+          <div class="signature-canvas-container">
+            <canvas id="signature-pad" class="signature-canvas"></canvas>
+            <button class="canvas-clear-btn" id="clear-signature-btn">Clear Canvas</button>
+          </div>
+          <p class="vow-vow-details">Draw signature in the box to enable dashboard progression</p>
+        </div>
+      </div>
+
+      <!-- NAVIGATION BUTTONS -->
+      <div class="onboarding-footer">
+        <button class="btn-secondary hidden" id="onboard-prev-btn">Back</button>
+        <button class="btn-primary" id="onboard-next-btn">Continue</button>
+      </div>
+    </div>
+
+    <!-- MAIN APP LANDING & TABS -->
+    <div id="app-layout" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+      
+      <!-- PERSISTENT TOP APP HEADER -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="header-avatar-circle" id="header-avatar">A</div>
+          <div class="header-profile-name" id="header-username">Aura Seeker</div>
+        </div>
+        <div class="header-right">
+          <!-- AURA Points Tracker -->
+          <div class="header-stat-tag points" id="header-points-tag">
+            <!-- Hexagonal energy vector -->
+            <svg class="header-stat-icon" viewBox="0 0 100 100" fill="currentColor">
+              <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" />
+            </svg>
+            <span id="stat-aura-points">120 AP</span>
+          </div>
+
+          <!-- AURA Gems Tracker -->
+          <div class="header-stat-tag gems" style="color: var(--cyber-amethyst); border-color: rgba(189, 0, 255, 0.3);">
+            <!-- Gem vector icon -->
+            <svg class="header-stat-icon" viewBox="0 0 100 100" fill="currentColor">
+              <polygon points="50,5 90,30 50,95 10,30" />
+              <polygon points="50,5 75,30 50,95 25,30" opacity="0.7" />
+            </svg>
+            <span id="stat-aura-gems">15 AG</span>
+          </div>
+
+          <button class="header-settings-btn" id="open-settings-btn" aria-label="Open Settings">
+            <!-- Gear Icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB LAYOUT CANVAS -->
+      <main class="tab-canvas" id="tab-canvas-content">
+
+        <!-- TAB 1: HOME DASHBOARD & GESTURES -->
+        <section id="tab-home" class="tab-section">
+          
+          <!-- FIXED CORE FUNDAMENTALS -->
+          <div class="section-headline">Biological Metrics</div>
+          <div class="fundamentals-container">
+            
+            <!-- WATER METRIC -->
+            <div class="fundamental-card animated-bg" id="fundamental-water" style="background-image: radial-gradient(circle at top left, rgba(0, 240, 255, 0.08) 0%, rgba(0,0,0,0) 60%);">
+              <div class="fundamental-sprite-container">
+                <!-- Water glass / Drop vector -->
+                <svg class="fundamental-sprite" viewBox="0 0 100 100">
+                  <path d="M50,15 C25,50 25,85 50,85 C75,85 75,50 50,15 Z" fill="var(--neon-blue)" id="water-sprite-fill" opacity="0.6"/>
+                  <path d="M35,60 C38,64 45,67 50,67 C55,67 62,64 65,60" stroke="#fff" stroke-width="3" fill="none" opacity="0.5" />
+                </svg>
+              </div>
+              <div class="fundamental-value" id="val-water">2.5 L</div>
+              <div class="fundamental-target" id="target-water">Target: 3.5L</div>
+              <div class="fundamental-title">Water</div>
+            </div>
+
+            <!-- SLEEP METRIC -->
+            <div class="fundamental-card" id="fundamental-sleep" style="background-image: radial-gradient(circle at top left, rgba(189, 0, 255, 0.05) 0%, rgba(0,0,0,0) 60%);">
+              <div class="fundamental-sprite-container">
+                <!-- Moon vector -->
+                <svg class="fundamental-sprite" viewBox="0 0 100 100">
+                  <path d="M30,50 C30,72 48,90 70,90 C50,90 35,75 35,50 C35,25 50,10 70,10 C48,10 30,28 30,50 Z" fill="var(--cyber-amethyst)" opacity="0.8"/>
+                  <polygon points="50,25 52,30 57,30 53,33 55,38 50,35 45,38 47,33 43,30 48,30" fill="#fff" opacity="0.6" />
+                </svg>
+              </div>
+              <div class="fundamental-value" id="val-sleep">7.2 h</div>
+              <div class="fundamental-target" id="target-sleep">Target: 8.0h</div>
+              <div class="fundamental-title">Sleep</div>
+            </div>
+
+            <!-- CALORIE METRIC -->
+            <div class="fundamental-card" id="fundamental-calories" style="background-image: radial-gradient(circle at top left, rgba(0, 230, 118, 0.05) 0%, rgba(0,0,0,0) 60%);">
+              <div class="fundamental-sprite-container">
+                <!-- Fire / Core energy vector -->
+                <svg class="fundamental-sprite" viewBox="0 0 100 100">
+                  <path d="M50,10 C50,10 65,30 65,55 C65,70 55,85 50,85 C45,85 35,70 35,55 C35,30 50,10 50,10 Z" fill="#00e676" opacity="0.6"/>
+                  <path d="M50,30 C50,30 58,45 58,60 C58,70 52,78 50,78 C48,78 42,70 42,60 C42,45 50,30 50,30 Z" fill="#ff9100" opacity="0.8"/>
+                </svg>
+              </div>
+              <div class="fundamental-value" id="val-calories">1850 k</div>
+              <div class="fundamental-target" id="target-calories">Target: 2400k</div>
+              <div class="fundamental-title">Calorie</div>
+            </div>
+
+          </div>
+
+          <!-- DYNAMIC HABIT CARDS -->
+          <div class="section-headline">Dynamic Routines</div>
+          <div class="habit-list-container" id="dashboard-habit-list">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Add Habit FAB -->
+          <button class="add-habit-fab" id="open-tinder-selector-btn" aria-label="Add Habit">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+
+        </section>
+
+        <!-- TAB 2: PROGRESS FOLDERS & DUAL-TRACK -->
+        <section id="tab-folders" class="tab-section hidden">
+          <div class="section-headline">Behavioral Galleries</div>
+          <div class="gallery-grid" id="folder-gallery-grid">
+            <!-- Folders rendered dynamically by JS -->
+          </div>
+
+          <!-- SPLIT-SCREEN DUAL-TRACK DYNAMIC VIEW -->
+          <div class="split-screen-overlay" id="split-screen-view">
+            <div class="split-screen-header">
+              <button class="back-btn" id="close-split-view-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="19" y1="12" x2="5" y2="12"/>
+                  <polyline points="12,19 5,12 12,5"/>
+                </svg>
+              </button>
+              <div class="split-screen-title" id="split-folder-title">Folder: Health Refactoring</div>
+            </div>
+            
+            <div class="split-screen-body">
+              
+              <!-- TOP PANEL: BAD HABIT TRACK -->
+              <div class="split-panel bad-track">
+                <div class="panel-header">
+                  <div class="panel-badge">Active Addiction</div>
+                  <h3 class="panel-title" id="split-bad-habit-name">Smoking relapses</h3>
+                </div>
+                
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px;">Compliance map (Red dots mean relapses - tap any previous cell to edit record)</p>
+                <!-- 90-day Grid for bad habits -->
+                <div class="dot-matrix-grid" id="bad-dot-matrix">
+                  <!-- Rendered dynamically -->
+                </div>
+                
+                <div style="font-size: 0.8rem; display: flex; justify-content: space-between; color: var(--text-secondary);">
+                  <span>Streak Penalty: -15 AP</span>
+                  <span style="color: var(--crimson-relapse); font-weight: 700;" id="split-bad-streak-counter">0 relapses</span>
+                </div>
+              </div>
+
+              <!-- BOTTOM PANEL: REPLACEMENT GOOD HABIT TRACK -->
+              <div class="split-panel good-track">
+                <div class="panel-header">
+                  <div class="panel-badge">Replacement Habit</div>
+                  <h3 class="panel-title" id="split-good-habit-name">Hydration volume</h3>
+                </div>
+                
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px;">Compliance map (Green dots mean completed checkins - tap previous cell to edit)</p>
+                <!-- 90-day Grid for good habits -->
+                <div class="dot-matrix-grid" id="good-dot-matrix">
+                  <!-- Rendered dynamically -->
+                </div>
+                
+                <div style="font-size: 0.8rem; display: flex; justify-content: space-between; color: var(--text-secondary);">
+                  <span>Streak Reward: +5 AP</span>
+                  <span style="color: var(--emerald-success); font-weight: 700;" id="split-good-streak-counter">0 days clean</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+        <!-- TAB 3: ADVANCED ANALYTICS (RADAR & XP) -->
+        <section id="tab-analytics" class="tab-section hidden">
+          <div class="section-headline">Avatar attributes</div>
+          <div class="analytics-grid">
+            
+            <div class="analytics-card">
+              <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 4px;">Dynamic Attribute Map</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Your real-life behavior shapes these core baseline attributes in real-time.</p>
+              
+              <!-- DYNAMIC SVG RADAR CHART -->
+              <div class="radar-chart-container">
+                <svg class="radar-chart-svg" id="radar-chart" viewBox="0 0 300 300">
+                  <!-- Grid Rings -->
+                  <polygon class="radar-polygon-grid" points="150,30 264,113 220,247 80,247 36,113" />
+                  <polygon class="radar-polygon-grid" points="150,70 226,125 197,215 103,215 74,125" />
+                  <polygon class="radar-polygon-grid" points="150,110 188,138 173,183 127,183 112,138" />
+                  
+                  <!-- Outer border boundary -->
+                  <polygon class="radar-polygon-outer" points="150,10 283,107 232,263 68,263 17,107" />
+                  
+                  <!-- Axis Lines -->
+                  <line class="radar-axis-line" x1="150" y1="150" x2="150" y2="10" />
+                  <line class="radar-axis-line" x1="150" y1="150" x2="283" y2="107" />
+                  <line class="radar-axis-line" x1="150" y1="150" x2="232" y2="263" />
+                  <line class="radar-axis-line" x1="150" y1="150" x2="68" y2="263" />
+                  <line class="radar-axis-line" x1="150" y1="150" x2="17" y2="107" />
+                  
+                  <!-- Area polygon overlay representing attributes -->
+                  <polygon class="radar-area-value" id="radar-value-area" points="150,150 150,150 150,150 150,150 150,150" />
+                  
+                  <!-- Text Labels -->
+                  <text class="radar-label-text" x="150" y="2" text-anchor="middle">DISCIPLINE</text>
+                  <text class="radar-label-text" x="288" y="112" text-anchor="start">WISDOM</text>
+                  <text class="radar-label-text" x="238" y="278" text-anchor="middle">STRENGTH</text>
+                  <text class="radar-label-text" x="62" y="278" text-anchor="middle">FOCUS</text>
+                  <text class="radar-label-text" x="12" y="112" text-anchor="end">CONFIDENCE</text>
+                </svg>
+              </div>
+
+              <!-- STAT XP DETAILS BREAKDOWN -->
+              <div class="stats-breakdown-list">
+                
+                <div class="stat-row">
+                  <span class="stat-label">DISCIPLINE</span>
+                  <div class="stat-val-wrapper">
+                    <div class="stat-xp-bar"><div class="stat-xp-fill" id="fill-discipline" style="width: 50%;"></div></div>
+                    <span class="stat-numeric-value" id="val-discipline">Lv. 50</span>
+                  </div>
+                </div>
+
+                <div class="stat-row">
+                  <span class="stat-label">WISDOM</span>
+                  <div class="stat-val-wrapper">
+                    <div class="stat-xp-bar"><div class="stat-xp-fill" id="fill-wisdom" style="width: 40%;"></div></div>
+                    <span class="stat-numeric-value" id="val-wisdom">Lv. 40</span>
+                  </div>
+                </div>
+
+                <div class="stat-row">
+                  <span class="stat-label">STRENGTH</span>
+                  <div class="stat-val-wrapper">
+                    <div class="stat-xp-bar"><div class="stat-xp-fill" id="fill-strength" style="width: 30%;"></div></div>
+                    <span class="stat-numeric-value" id="val-strength">Lv. 30</span>
+                  </div>
+                </div>
+
+                <div class="stat-row">
+                  <span class="stat-label">FOCUS</span>
+                  <div class="stat-val-wrapper">
+                    <div class="stat-xp-bar"><div class="stat-xp-fill" id="fill-focus" style="width: 45%;"></div></div>
+                    <span class="stat-numeric-value" id="val-focus">Lv. 45</span>
+                  </div>
+                </div>
+
+                <div class="stat-row">
+                  <span class="stat-label">CONFIDENCE</span>
+                  <div class="stat-val-wrapper">
+                    <div class="stat-xp-bar"><div class="stat-xp-fill" id="fill-confidence" style="width: 35%;"></div></div>
+                    <span class="stat-numeric-value" id="val-confidence">Lv. 35</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="analytics-card">
+              <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 6px;">Anti-Identity Projection</h3>
+              <p style="font-size: 0.85rem; color: var(--crimson-relapse); font-style: italic; border-left: 2px solid var(--crimson-relapse); padding-left: 10px; line-height: 1.5;" id="analytics-anti-identity-text">
+                "I refuse to become a lethargic, weak-willed slave..."
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB 4: MARKET & MONETIZATION ENGINE -->
+        <section id="tab-market" class="tab-section hidden">
+          
+          <!-- Duolingo Protection Banner -->
+          <div class="market-gems-banner">
+            <div class="banner-left">
+              <div class="banner-title" style="color: var(--cyber-amethyst);">Streak Protection</div>
+              <div class="banner-desc">Exchange earned AURA Points for Streak Safeguard tokens. Protect streaks from cracking!</div>
+              <div style="font-size: 0.75rem; color: #fff; font-weight: 600; margin-top: 4px;" id="market-tokens-owned">Owned tokens: 2</div>
+            </div>
+            <button class="milestone-claim-btn" id="buy-streak-token-btn" style="background: var(--text-dim);">Buy (50 AP)</button>
+          </div>
+
+          <!-- Milestones Gems Claiming -->
+          <div class="market-gems-banner">
+            <div class="banner-left">
+              <div class="banner-title" style="color: var(--neon-blue);">RPG Achievements</div>
+              <div class="banner-desc">Hit a 30-day clean streak on your targeted Bad Habit to earn premium Gems.</div>
+            </div>
+            <button class="milestone-claim-btn" id="claim-milestone-btn">Claim (+10 AG)</button>
+          </div>
+
+          <!-- Store Pricing Grid -->
+          <div class="section-headline">AURA GEMS Storefront</div>
+          <div class="store-offer-grid">
+            
+            <!-- TIER 1 -->
+            <div class="store-offer-card" data-tier="1" data-gems="10" data-price="19.90">
+              <div class="offer-left">
+                <div class="offer-icon-badge">💎</div>
+                <div class="offer-details">
+                  <div class="offer-title">Starter Cache (+10 Gems)</div>
+                  <div class="offer-target-strategy">Low-friction purchase impulse validation</div>
+                </div>
+              </div>
+              <button class="offer-price-btn">₹19.90</button>
+            </div>
+
+            <!-- TIER 2 -->
+            <div class="store-offer-card" data-tier="2" data-gems="60" data-price="99.00">
+              <div class="offer-left">
+                <div class="offer-icon-badge">🔮</div>
+                <div class="offer-details">
+                  <div class="offer-title">Growth Bundle (+60 Gems)</div>
+                  <div class="offer-target-strategy">Mid-tier value maximization option</div>
+                </div>
+              </div>
+              <button class="offer-price-btn">₹99.00</button>
+            </div>
+
+            <!-- TIER 3 -->
+            <div class="store-offer-card" data-tier="3" data-gems="150" data-price="199.00">
+              <div class="offer-left">
+                <div class="offer-icon-badge">👑</div>
+                <div class="offer-details">
+                  <div class="offer-title">Character Ascendant (+150)</div>
+                  <div class="offer-target-strategy">Maximum efficiency bundle anchoring</div>
+                </div>
+              </div>
+              <button class="offer-price-btn">₹199.00</button>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SYSTEM APP BOTTOM NAVIGATION BAR -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-btn-home" data-target="tab-home">
+          <!-- House Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Home
+        </button>
+
+        <button class="nav-item" id="nav-btn-folders" data-target="tab-folders">
+          <!-- Folder Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Progress
+        </button>
+
+        <button class="nav-item" id="nav-btn-analytics" data-target="tab-analytics">
+          <!-- Radar / Hexagon Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          Analytics
+        </button>
+
+        <button class="nav-item" id="nav-btn-market" data-target="tab-market">
+          <!-- Shop Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          Market
+        </button>
+      </nav>
+
+    </div> <!-- /#app-layout -->
+
+    <!-- PERSISTENT SETTINGS PANEL OVERLAY (Epic 5 section 5) -->
+    <div class="split-screen-overlay" id="settings-panel">
+      <div class="split-screen-header">
+        <button class="back-btn" id="close-settings-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12,19 5,12 12,5"/>
+          </svg>
+        </button>
+        <div class="split-screen-title">Account Operations</div>
+      </div>
+      
+      <div class="split-screen-body" style="padding: 20px;">
+        <div class="settings-list">
+          
+          <div class="settings-card">
+            <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 12px; color: var(--neon-blue);">Identity Credentials</h3>
+            
+            <div class="input-group">
+              <label class="input-label" for="settings-username">Vessel Display Name</label>
+              <input type="text" id="settings-username" class="text-input" value="Aura Seeker">
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Identity Anchor Email</label>
+              <input type="text" id="settings-email" class="text-input" value="aura.seeker@firebase.net" readonly disabled style="opacity: 0.5; cursor: not-allowed; border-color: rgba(255,255,255,0.01);">
+              <span style="font-size: 0.7rem; color: var(--crimson-relapse); display: block; margin-top: 4px;">Primary registration email address is hardlocked to prevent profile hijack.</span>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="settings-password">Identity Access Crypt (Password)</label>
+              <input type="password" id="settings-password" class="text-input" value="••••••••••••••">
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 12px; color: var(--cyber-amethyst);">Data Management Topology</h3>
+            
+            <!-- LOCAL vs CLOUD Sync mode toggles -->
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-title" id="storage-mode-title">Database Storage Mode</span>
+                <span class="settings-desc" id="storage-mode-desc">Offline Room Engine</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="storage-sync-toggle">
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="settings-row" id="sync-status-row" style="opacity: 0.5; pointer-events: none;">
+              <div class="settings-info">
+                <span class="settings-title">Cloud Backup Synchronization</span>
+                <span class="settings-desc" id="cloud-sync-status-text">Inactive</span>
+              </div>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-dim);" id="cloud-sync-indicator">OFFLINE</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="save-settings-btn" style="margin-top: 10px;">Commit Cryptography Sync</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TINDER STYLE REPLACEMENT HABITS OVERLAY -->
+    <div class="tinder-overlay" id="tinder-selection-overlay">
+      <div class="tinder-tutorial-header">
+        <h3 class="tinder-tutorial-title">Rehabilitation Assistant</h3>
+        <p class="tinder-tutorial-desc">Swipe RIGHT (Accept) or swipe LEFT (Dismiss) these custom behavioral swaps generated by the AI agent.</p>
+      </div>
+
+      <div class="tinder-cards-stage">
+        <!-- AI replacement cards stack. Stack contains a card. -->
+        <div class="tinder-card" id="active-swipe-card">
+          <div class="tinder-card-badge">AI RECOMMENDATION</div>
+          <div class="tinder-card-avatar">
+            <!-- Animated Sprite placeholder represented by gorgeous glowing SVG icon -->
+            <svg viewBox="0 0 100 100" style="width: 80px; height: 80px;">
+              <polygon points="50,15 80,45 65,85 35,85 20,45" fill="none" stroke="var(--neon-blue)" stroke-width="2.5" />
+              <polyline points="20,45 50,60 80,45" fill="none" stroke="var(--neon-blue)" stroke-width="1.5" />
+              <circle cx="50" cy="38" r="10" fill="var(--cyber-amethyst)" opacity="0.8" />
+            </svg>
+          </div>
+          <h4 class="tinder-card-title" id="swipe-card-title">Card Title</h4>
+          <p class="tinder-card-desc" id="swipe-card-desc">Decouple neural reliance on physical vapes by replacement through 3L structured cold water intake. Complete on double-tap.</p>
+          <div class="tinder-card-vow-benefit">Neutralizes Procrastination friction</div>
+        </div>
+      </div>
+
+      <div class="tinder-actions">
+        <button class="tinder-btn dismiss" id="swipe-dismiss-btn" aria-label="Dismiss (Swipe Left)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <button class="tinder-btn accept" id="swipe-accept-btn" aria-label="Accept (Swipe Right)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20,6 9,17 4,12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- METRIC CARD ADJUST LEVELER DIAL MODAL -->
+    <div class="app-dimmer" id="app-dimmer-layout"></div>
+    <div class="leveler-container-modal" id="leveler-modal">
+      <div class="leveler-card-title" id="leveler-habit-name">Hydration Level</div>
+      <div class="leveler-card-subtitle">Leveler adjustment mode. Slide vertically to update consumption.</div>
+      
+      <div class="leveler-slider-wrapper">
+        <div class="leveler-vertical-track" id="leveler-track-element">
+          <div class="leveler-vertical-fill" id="leveler-fill-element"></div>
+          <div class="leveler-slider-thumb" id="leveler-thumb-element"></div>
+        </div>
+      </div>
+      
+      <div class="leveler-value-display" id="leveler-display-value">1.5 L</div>
+      <div class="leveler-instruction">Release touch/mouse to commit parameters</div>
+    </div>
+
+    <!-- MINI MODAL FOR EDITING FUNDAMENTALS -->
+    <div class="mini-modal-overlay" id="fundamental-edit-overlay">
+      <div class="mini-modal-card">
+        <h3 class="mini-modal-title" id="fundamental-modal-title">Edit Parameter</h3>
+        
+        <div class="input-group">
+          <label class="input-label" for="fundamental-modal-input-val">Current Value</label>
+          <input type="number" step="0.1" id="fundamental-modal-input-val" class="text-input">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="fundamental-modal-input-target">Target Limit</label>
+          <input type="number" step="0.1" id="fundamental-modal-input-target" class="text-input">
+        </div>
+
+        <div class="mini-modal-actions">
+          <button class="btn-secondary" style="flex: 1; padding: 10px;" id="fundamental-modal-cancel">Abort</button>
+          <button class="btn-primary" style="flex: 1; padding: 10px;" id="fundamental-modal-save">Inject</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI MODAL FOR DUAL TRACK DOT RETROACTIVE EDITING -->
+    <div class="mini-modal-overlay" id="retro-edit-overlay">
+      <div class="mini-modal-card">
+        <h3 class="mini-modal-title">Retroactive Matrix Sync</h3>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px;" id="retro-date-label">Day 12 coordinates</p>
+        
+        <div class="input-group">
+          <label class="input-label" for="retro-status-select">Daily Log Status</label>
+          <select id="retro-status-select" class="text-input" style="background: var(--bg-card); border-color: var(--bg-card-border);">
+            <option value="good-done" style="color: var(--emerald-success);">Completed (Good)</option>
+            <option value="bad-relapsed" style="color: var(--crimson-relapse);">Relapsed (Bad)</option>
+            <option value="skipped" style="color: var(--amber-warning);">Skipped</option>
+            <option value="undone" style="color: var(--text-secondary);">Reset (No Log)</option>
+          </select>
+        </div>
+
+        <div class="mini-modal-actions">
+          <button class="btn-secondary" style="flex: 1; padding: 10px;" id="retro-modal-cancel">Cancel</button>
+          <button class="btn-primary" style="flex: 1; padding: 10px;" id="retro-modal-save">Commit</button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /#app-container -->
+
+  <script src="app.js"></script>
+</body>
+</html>
